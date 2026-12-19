@@ -7,7 +7,7 @@ if __name__ == "__main__":
     model = project_dir / "models" / "niresh_personal_ai.joblib"
 
     print("=" * 64)
-    print("NIRESH PERSONAL AI — TRAINING FROM YOUR OWN DATASET")
+    print("KAVIYARASAN PERSONAL OFFLINE AI — TRAINING FROM YOUR OWN DATASET")
     print("No Qwen | No pretrained LLM | No paid API | CPU-based TF-IDF")
     print("=" * 64)
 

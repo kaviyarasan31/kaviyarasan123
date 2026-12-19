@@ -2,8 +2,8 @@ from niresh_model import ABSTAIN, load_model, predict
 
 def main():
     model = load_model("models/niresh_personal_ai.joblib")
-    print("\nNIRESH PERSONAL AI")
-    print("Ask questions about Niresh. Type 'exit' to quit.\n")
+    print("\nKAVIYARASAN PERSONAL OFFLINE AI")
+    print("Ask questions about Kaviyarasan M. Type 'exit' to quit.\n")
 
     while True:
         try:
@@ -17,7 +17,7 @@ def main():
             break
 
         result = predict(question, model)
-        print(f"\nNiresh: {result['answer']}")
+        print(f"\nKaviyarasan AI: {result['answer']}")
         if result["matched"]:
             print(
                 f"[Matched category: {result['category']} | "

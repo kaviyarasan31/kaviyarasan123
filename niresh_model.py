@@ -1,4 +1,4 @@
-"""NIRESH Personal AI: local TF-IDF retrieval model with deterministic identity-intent resolution.
+"""KAVIYARASAN PERSONAL OFFLINE AI: local TF-IDF retrieval model with deterministic identity-intent resolution.
 
 No pretrained LLM, no Qwen, and no external paid AI APIs are used.
 """
@@ -16,8 +16,8 @@ from sklearn.pipeline import FeatureUnion
 
 ABSTAIN = "I don't have that information in my personal knowledge base yet."
 ASSISTANT_IDENTITY_RESPONSE = (
-    "I am NIRESH Personal AI, a personal knowledge assistant built around "
-    "Niresh's verified profile, education, projects and skills."
+    "I am KAVIYARASAN PERSONAL OFFLINE AI, a personal knowledge assistant built around "
+    "Kaviyarasan M.'s verified profile, education, projects and skills."
 )
 DEFAULT_THRESHOLD = 0.28
 
@@ -68,34 +68,39 @@ _ASSISTANT_EXACT_PHRASES = {
     "what is this ai called",
     "what is this assistant called",
     "what is the name of this ai",
-    "are you niresh personal ai",
-    "are you the niresh personal ai",
+    "are you kaviyarasan personal offline ai",
+    "are you the kaviyarasan personal offline ai",
+    "are you kaviyarasan personal ai",
     "introduce yourself",
+    "tell me about yourself",
 }
 
 _QUERY_STOP_WORDS = frozenset({
     "a", "an", "and", "are", "as", "at", "be", "by", "called", "can", "could",
     "did", "do", "does", "for", "from", "give", "has", "have", "he", "her",
     "him", "his", "how", "i", "in", "is", "it", "its", "kind", "me", "mention",
-    "mentioned", "my", "named", "niresh", "of", "on", "one", "or", "please",
+    "mentioned", "my", "named", "kaviyarasan", "of", "on", "one", "or", "please",
     "say", "she", "should", "tell", "that", "the", "their", "them", "they",
     "this", "to", "type", "was", "were", "what", "when", "where", "which",
     "who", "whom", "whose", "why", "will", "with", "would", "you", "your",
 })
 
 _OWNER_IDENTITY_PHRASES = {
-    "who is niresh",
-    "tell me about niresh",
+    "who is kaviyarasan",
+    "who is kaviyarasan m",
+    "tell me about kaviyarasan",
+    "tell me about kaviyarasan m",
     "whose personal assistant are you",
     "whose assistant are you",
     "who is your owner",
     "who do you represent",
     "who is this assistant for",
-    "about niresh",
-    "introduce niresh",
-    "can you introduce niresh",
-    "give me a short introduction to niresh",
-    "tell me about yourself niresh",
+    "about kaviyarasan",
+    "introduce kaviyarasan",
+    "can you introduce kaviyarasan",
+    "give me a short introduction to kaviyarasan",
+    "what is my name",
+    "who am i",
 }
 
 
@@ -112,7 +117,7 @@ def normalize_text(text: str) -> str:
     for contraction, expansion in _CONTRACTIONS.items():
         cleaned = re.sub(rf"\b{re.escape(contraction)}\b", expansion, cleaned)
 
-    # Strip possessive 's (e.g. "niresh's" -> "niresh").
+    # Strip possessive 's (e.g. "kaviyarasan's" -> "kaviyarasan").
     cleaned = re.sub(r"\b([a-z0-9]+)'s\b", r"\1", cleaned)
 
     # Normalize common domain abbreviations.
@@ -320,8 +325,8 @@ def resolve_identity_intent(
 
     record_by_id = {str(r["id"]): r for r in records}
 
-    # A0. Direct confusion check: "Are you Niresh?"
-    if norm in {"are you niresh", "are you niresh himself", "is this niresh"}:
+    # A0. Direct confusion check: "Are you Kaviyarasan?"
+    if norm in {"are you kaviyarasan", "are you kaviyarasan m", "are you kaviyarasan himself", "is this kaviyarasan"}:
         return {
             "answer": f"No, {ASSISTANT_IDENTITY_RESPONSE[0].lower()}{ASSISTANT_IDENTITY_RESPONSE[1:]}",
             "matched": True,
@@ -335,7 +340,7 @@ def resolve_identity_intent(
     # A. Assistant identity
     if norm in _ASSISTANT_EXACT_PHRASES or re.search(
         r"\b(what is your name|who are you|tell me your name|what should i call you|"
-        r"what is this ai called|are you niresh personal ai)\b",
+        r"what is this ai called|are you kaviyarasan personal(?: offline)? ai|tell me about yourself)\b",
         norm,
     ):
         return {
@@ -350,8 +355,8 @@ def resolve_identity_intent(
 
     # B. Owner identity
     if norm in _OWNER_IDENTITY_PHRASES or re.search(
-        r"\b(who is niresh|tell me about niresh|whose personal assistant are you|"
-        r"whose assistant are you|who is your owner)\b",
+        r"\b(who is kaviyarasan|tell me about kaviyarasan|whose personal assistant are you|"
+        r"whose assistant are you|who is your owner|what is my name|who am i)\b",
         norm,
     ):
         if "intro-001" in record_by_id:
@@ -365,11 +370,11 @@ def resolve_identity_intent(
         if "academic-001" in record_by_id:
             return _record_result(record_by_id["academic-001"], 1.0, "intent_resolver")
 
-    if re.search(r"\b(technical skill|his skill|niresh skill)\b", norm):
+    if re.search(r"\b(technical skill|his skill|kaviyarasan skill|my skill)\b", norm):
         if "skill-001" in record_by_id:
             return _record_result(record_by_id["skill-001"], 1.0, "intent_resolver")
 
-    if re.search(r"\b(niresh education|his education|educational background|what degree|where does niresh study)\b", norm):
+    if re.search(r"\b(kaviyarasan education|his education|educational background|what degree|where does kaviyarasan study|my education)\b", norm):
         if "edu-001" in record_by_id:
             return _record_result(record_by_id["edu-001"], 1.0, "intent_resolver")
 
@@ -425,13 +430,13 @@ def train_model(
     question_matrix = vectorizer.fit_transform(question_texts)
 
     payload = {
-        "model_name": "Niresh Personal AI",
+        "model_name": "KAVIYARASAN PERSONAL OFFLINE AI",
         "model_type": "TF-IDF text retrieval model",
         "uses_pretrained_llm": False,
         "uses_qwen": False,
         "description": (
             "A local TF-IDF text retrieval model with deterministic identity-intent "
-            "resolution, fitted on Niresh's verified JSONL records. It returns stored "
+            "resolution, fitted on Kaviyarasan M.'s verified JSONL records. It returns stored "
             "answers; it does not generate new text like a large language model."
         ),
         "vectorizer": vectorizer,

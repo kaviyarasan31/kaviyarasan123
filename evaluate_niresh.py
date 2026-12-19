@@ -1,4 +1,4 @@
-"""Evaluate NIRESH Personal AI on an unseen held-out evaluation set."""
+"""Evaluate KAVIYARASAN PERSONAL OFFLINE AI on an unseen held-out evaluation set."""
 from __future__ import annotations
 
 import json

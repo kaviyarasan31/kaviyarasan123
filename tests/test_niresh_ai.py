@@ -1,4 +1,4 @@
-"""Automated tests for NIRESH Personal AI v4 identity resolution and TF-IDF retrieval."""
+"""Automated tests for KAVIYARASAN PERSONAL OFFLINE AI identity resolution and TF-IDF retrieval."""
 from __future__ import annotations
 
 import json
@@ -45,7 +45,7 @@ class TestNireshPersonalAI(unittest.TestCase):
         cls.tmp_dir.cleanup()
 
     def test_normalization(self) -> None:
-        self.assertEqual(normalize_text("What's Niresh's CGPA?!"), "what is niresh cgpa")
+        self.assertEqual(normalize_text("What's Kaviyarasan's CGPA?!"), "what is kaviyarasan cgpa")
         self.assertEqual(normalize_text("Who're you?"), "who are you")
         self.assertEqual(normalize_text("What is his DOB?"), "what is his date of birth")
 
@@ -57,7 +57,7 @@ class TestNireshPersonalAI(unittest.TestCase):
             "Tell me your name.",
             "What should I call you?",
             "What is this AI called?",
-            "Are you NIRESH Personal AI?",
+            "Are you KAVIYARASAN PERSONAL OFFLINE AI?",
         ]
         for q in variants:
             with self.subTest(question=q):
@@ -66,24 +66,26 @@ class TestNireshPersonalAI(unittest.TestCase):
                 self.assertEqual(res["match_type"], "intent_resolver")
                 self.assertEqual(res["answer"], ASSISTANT_IDENTITY_RESPONSE)
 
-    def test_are_you_niresh_distinguishes_assistant_from_owner(self) -> None:
-        res = predict("Are you Niresh?", self.model)
+    def test_are_you_kaviyarasan_distinguishes_assistant_from_owner(self) -> None:
+        res = predict("Are you Kaviyarasan?", self.model)
         self.assertTrue(res["matched"])
         self.assertEqual(res["match_type"], "intent_resolver")
-        self.assertIn("NIRESH Personal AI", res["answer"])
+        self.assertIn("KAVIYARASAN PERSONAL OFFLINE AI", res["answer"])
         self.assertTrue(res["answer"].startswith("No,"))
 
     def test_owner_identity_variants(self) -> None:
         for q in [
-            "Who is Niresh?",
-            "Tell me about Niresh.",
+            "Who is Kaviyarasan?",
+            "Tell me about Kaviyarasan.",
             "Whose personal assistant are you?",
+            "What is my name?",
+            "Who am I?",
         ]:
             with self.subTest(question=q):
                 res = predict(q, self.model)
                 self.assertTrue(res["matched"])
                 self.assertEqual(res["record_id"], "intro-001")
-                self.assertIn("Kathir College of Engineering", res["answer"])
+                self.assertIn("Kaviyarasan", res["answer"])
 
     def test_required_twelve_questions(self) -> None:
         # 1. What is your name?
@@ -195,7 +197,7 @@ class TestPublicPortfolio(unittest.TestCase):
         self.assertNotIn("use_container_width", source)
         self.assertIn('width="stretch"', source)
         self.assertIn("Welcome to your personal AI copilot", source)
-        self.assertIn("Message NIRESH AI or ask anything about Niresh...", source)
+        self.assertIn("Message KAVIYARASAN AI or ask anything about Kaviyarasan M....", source)
         for section in [
             "Home",
             "About",

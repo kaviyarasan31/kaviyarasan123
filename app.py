@@ -1,4 +1,4 @@
-"""NIRESH Personal AI — NEBULA NEURAL (Niresh Edition) Streamlit Application."""
+"""KAVIYARASAN PERSONAL OFFLINE AI — NEBULA NEURAL Streamlit Application."""
 from __future__ import annotations
 
 import json
@@ -19,7 +19,7 @@ from niresh_model import (
 # ---------------------------------------------------------------------------
 
 st.set_page_config(
-    page_title="NIRESH Personal AI — Nebula Neural",
+    page_title="KAVIYARASAN PERSONAL OFFLINE AI — Nebula Neural",
     layout="wide",
     initial_sidebar_state="expanded",
 )
@@ -53,7 +53,7 @@ NAV_PAGES = [
 SUGGESTION_CARDS = [
     {
         "title": "Explore My Profile",
-        "question": "Tell me about Niresh and his background.",
+        "question": "Tell me about Kaviyarasan M. and his background.",
         "tag": "Profile",
     },
     {
@@ -63,7 +63,7 @@ SUGGESTION_CARDS = [
     },
     {
         "title": "Explore My Projects",
-        "question": "Showcase Niresh's projects and technologies.",
+        "question": "Showcase Kaviyarasan's projects and technologies.",
         "tag": "Projects",
     },
     {
@@ -76,18 +76,18 @@ SUGGESTION_CARDS = [
 QUICK_FILTER_PROMPTS: dict[str, list[str]] = {
     "Profile": [
         "What is your name?",
-        "Who is Niresh?",
-        "What are Niresh's technical skills?",
+        "Who is Kaviyarasan?",
+        "What are Kaviyarasan's technical skills?",
     ],
     "Education": [
-        "What is Niresh's education?",
-        "What is Niresh's CGPA?",
-        "What are Niresh's 10th and 12th marks?",
+        "What is Kaviyarasan's education?",
+        "What is Kaviyarasan's CGPA?",
+        "What are Kaviyarasan's 10th and 12th marks?",
     ],
     "Projects": [
-        "List Niresh's projects.",
+        "List Kaviyarasan's projects.",
         "Tell me about the ATLAS RAG AI Chatbot project.",
-        "What is the name of Niresh's weather project?",
+        "What is the name of Kaviyarasan's weather project?",
     ],
 }
 
@@ -752,8 +752,8 @@ with st.sidebar:
                 </defs>
             </svg>
             <div>
-                <div class="niresh-brand-title">NIRESH AI</div>
-                <div class="niresh-brand-sub">Nebula Neural</div>
+                <div class="niresh-brand-title">KAVIYARASAN AI</div>
+                <div class="niresh-brand-sub">Personal Offline AI</div>
             </div>
         </div>
         """,
@@ -794,7 +794,7 @@ with st.sidebar:
     st.markdown(
         f"""
         <div class="sidebar-status-box">
-            <strong>NIRESH PERSONAL AI</strong>
+            <strong>KAVIYARASAN PERSONAL OFFLINE AI</strong>
             <div><span class="status-dot"></span>{"Local model active" if model is not None else "Portfolio mode active"}</div>
             <div>TF-IDF Retrieval</div>
             <div>{len(records)} Local Knowledge Records</div>
@@ -851,7 +851,7 @@ if st.session_state.active_view == "Home":
         if PROFILE_IMAGE_PATH.is_file():
             st.image(str(PROFILE_IMAGE_PATH), width=210)
         else:
-            st.markdown('<div class="nebula-card">NIRESH</div>', unsafe_allow_html=True)
+            st.markdown('<div class="nebula-card">KAVIYARASAN</div>', unsafe_allow_html=True)
 
     st.divider()
     project_count = len(portfolio_projects) if isinstance(portfolio_projects, list) else 0
@@ -929,7 +929,7 @@ elif st.session_state.active_view == "AI Assistant":
                 </div>
                 <h1 class="welcome-title">Welcome to your personal AI copilot</h1>
                 <p class="welcome-subtitle">
-                    I am NIRESH Personal AI. Ask me about my profile, education, projects, skills and achievements.
+                    I am KAVIYARASAN PERSONAL OFFLINE AI. Ask me about my profile, education, projects, skills and achievements.
                 </p>
             </div>
             """,
@@ -1031,7 +1031,7 @@ elif st.session_state.active_view == "AI Assistant":
                     submit_question(q_text)
                     st.rerun()
 
-    user_prompt = st.chat_input("Message NIRESH AI or ask anything about Niresh...")
+    user_prompt = st.chat_input("Message KAVIYARASAN AI or ask anything about Kaviyarasan M....")
     if user_prompt:
         submit_question(user_prompt)
         st.rerun()
@@ -1044,7 +1044,7 @@ elif st.session_state.active_view == "AI Assistant":
 elif st.session_state.active_view == "About":
     st.markdown('<div class="section-header">About Me</div>', unsafe_allow_html=True)
     st.markdown(
-        '<div class="section-sub">Public portfolio information shared by Niresh.</div>',
+        '<div class="section-sub">Public portfolio information shared by Kaviyarasan M..</div>',
         unsafe_allow_html=True,
     )
 

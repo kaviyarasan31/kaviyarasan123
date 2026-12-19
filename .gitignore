@@ -45,3 +45,18 @@ models/evaluation_report.json
 
 # Optional machine-local private profile notes (not used by the public profile UI)
 dataset/local_profile.json
+
+# Private personal AI data and local model artifacts
+dataset/personal_data.jsonl
+dataset/eval_questions.jsonl
+models/*.joblib
+models/training_metadata.json
+models/evaluation_report.json
+
+# Local environment and secrets
+.env
+.env.*
+!.env.example
+.venv/
+__pycache__/
+.pytest_cache/
