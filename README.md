@@ -1,4 +1,4 @@
-# Niresh | AI & Software Portfolio
+# Kaviyarasan M. | KAVIYARASAN PERSONAL OFFLINE AI
 
 A recruiter-facing portfolio built with Python and Streamlit, featuring verified academic and project work, a polished dark interface with restrained motion, and an optional local TF-IDF personal knowledge assistant.
 
@@ -6,7 +6,7 @@ A recruiter-facing portfolio built with Python and Streamlit, featuring verified
 
 ## Portfolio overview
 
-This repository now serves as Niresh's public engineering portfolio. It is organized for recruiters and technical reviewers who want to understand the developer, inspect selected work, review practical experience, and find contact links.
+This repository now serves as Kaviyarasan M.'s personal offline AI and engineering portfolio (`KAVIYARASAN PERSONAL OFFLINE AI`). It is organized for recruiters and technical reviewers who want to understand the developer, inspect selected work, review practical experience, and find contact links.
 
 The Streamlit application includes these portfolio areas:
 
@@ -56,7 +56,7 @@ The website contains ten project case studies. Each card separates the problem, 
 | **ATLAS — RAG Document Assistant** | Groq chat, document RAG, ChromaDB, live search, voice and image understanding | [GitHub](https://github.com/NIRESH951/ATLAS-AI-Live-Lookup) |
 | **Weather & News Briefing Agent** | Open-Meteo, RSS, Python summarization and scheduled email workflow | [GitHub](https://github.com/NIRESH951/weatheragent) |
 | **ChromaDB Smart Metadata Search** | Sentence-transformer semantic retrieval and metadata-only updates | [GitHub](https://github.com/NIRESH951/chromadb-smart-metadata-search) |
-| **NIRESH Personal AI** | Public portfolio with optional TF-IDF knowledge retrieval assistant | This repository |
+| **KAVIYARASAN PERSONAL OFFLINE AI** | Public portfolio with optional TF-IDF knowledge retrieval assistant | [GitHub](https://github.com/kaviyarasan31/kaviyarasan123) |
 | **ScamShield** | Trust-and-safety hackathon prototype | KAHE Hackspora 2.0 — Round 1 runner-up; no public source link supplied |
 | **IntelliPDF** | NLP PDF study summarization | [Live demo](https://intellipdf-three.vercel.app/) · academic project source not linked |
 
@@ -94,7 +94,7 @@ The application includes a Resume page with a downloadable, two-page ATS-friendl
 
 - [Download Niresh B. resume](assets/Niresh_B_Resume.pdf)
 - LinkedIn: [linkedin.com/in/niresh-b-2a5998394](https://www.linkedin.com/in/niresh-b-2a5998394)
-- GitHub profile: [github.com/NIRESH951](https://github.com/NIRESH951)
+- GitHub repository: [github.com/kaviyarasan31/kaviyarasan123](https://github.com/kaviyarasan31/kaviyarasan123)
 - The PDF is also linked from the Contact page and Home hero.
 - LinkedIn is omitted until the owner supplies the correct public profile URL.
 
